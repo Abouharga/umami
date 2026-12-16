@@ -23,6 +23,7 @@ export interface PageviewExpandedMetricsData {
   visits: number;
   bounces: number;
   totaltime: number;
+  timedviews?: number;
 }
 
 export async function getPageviewExpandedMetrics(
@@ -93,6 +94,35 @@ async function relationalQuery(
       ? `case when website_event.url_query != '' then website_event.url_path || '?' || website_event.url_query else website_event.url_path end`
       : column;
 
+  // Custom to this fork: time on page for path rows. A view is timed from its
+  // own timestamp to the next page view of the same visit, or to the visit's
+  // last event when no page view follows. A view with nothing after it cannot
+  // be timed and is left out of the average. Capped at 30 minutes.
+  const withPageTime = type === 'path' || type === 'fullPath';
+  const pageTimeQuery = `(
+          select case when count(*) = 0 then null else least(
+            extract(epoch from (
+              coalesce(min(n.created_at) filter (where n.event_type = 1), max(n.created_at))
+              - website_event.created_at
+            )),
+            1800
+          ) end
+          from website_event n
+          where n.website_id = website_event.website_id
+            and n.visit_id = website_event.visit_id
+            and n.created_at > website_event.created_at
+            and n.event_type != 5
+        )`;
+  const pageTimeColumns = withPageTime
+    ? `floor(coalesce(sum(t.seconds), 0))::int as "totaltime",
+      coalesce(sum(t.timed), 0)::int as "timedviews"`
+    : `0 as "totaltime"`;
+  const pageTimeInnerColumns = withPageTime
+    ? `,
+        sum(${pageTimeQuery}) as "seconds",
+        count(${pageTimeQuery}) as "timed"`
+    : '';
+
   return rawQuery(
     `
     select
@@ -101,13 +131,13 @@ async function relationalQuery(
       count(distinct t.session_id) as "visitors",
       count(distinct t.visit_id) as "visits",
       0 as "bounces",
-      0 as "totaltime"
+      ${pageTimeColumns}
     from (
       select
         ${selectColumn} as "name",
         website_event.session_id,
         website_event.visit_id,
-        count(*) as "c"
+        count(*) as "c"${pageTimeInnerColumns}
       from website_event
       ${cohortQuery}
       ${excludeBounceQuery}

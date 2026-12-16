@@ -135,6 +135,7 @@ export async function POST(request: Request) {
         region,
         city,
         distinctId,
+        ip,
         createdAt,
       });
     }
