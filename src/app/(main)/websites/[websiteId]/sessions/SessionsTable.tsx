@@ -27,6 +27,9 @@ export function SessionsTable({
           </Link>
         )}
       </DataColumn>
+      <DataColumn id="ip" label="IP" width="260px">
+        {(row: any) => row.ip || '—'}
+      </DataColumn>
       <DataColumn id="visits" label={t(labels.visits)} width="80px" />
       <DataColumn id="views" label={t(labels.views)} width="80px" />
       <DataColumn id="events" label={t(labels.events)} width="80px" />
@@ -37,9 +40,6 @@ export function SessionsTable({
             {formatValue(row.country, 'country')}
           </TypeIcon>
         )}
-      </DataColumn>
-      <DataColumn id="ip" label="IP" width="150px">
-        {(row: any) => row.ip || '—'}
       </DataColumn>
       <DataColumn id="browser" label={t(labels.browser)} width="140px">
         {(row: any) => (
