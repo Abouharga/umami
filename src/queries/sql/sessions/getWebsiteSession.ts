@@ -38,6 +38,11 @@ async function relationalQuery(websiteId: string, sessionId: string) {
          and first_event.referrer_domain != regexp_replace(first_event.hostname, '^www.', '')
        order by first_event.created_at, first_event.event_id
        limit 1) as "referrerDomain",
+      (select s.ip
+       from session s
+       where s.website_id = {{websiteId::uuid}}
+         and s.session_id = {{sessionId::uuid}}
+       limit 1) as "ip",
       min(min_time) as "firstAt",
       max(max_time) as "lastAt",
       count(distinct visit_id) as visits,

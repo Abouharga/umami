@@ -73,6 +73,7 @@ export const SESSION_COLUMNS = [
   'city',
   'region',
   'distinctId',
+  'ip',
 ];
 
 // Session attributes funnels and goals can be broken down by; each session has exactly one value.
@@ -99,6 +100,7 @@ export const FILTER_COLUMNS = {
   country: 'country',
   region: 'region',
   city: 'city',
+  ip: 'ip',
   language: 'language',
   event: 'event_name',
   tag: 'tag',

@@ -56,6 +56,13 @@ export function useFields() {
       group: 'location',
     },
     {
+      // Custom to this fork. "IP" reads the same in every language.
+      name: 'ip',
+      filterLabel: 'IP',
+      label: 'IP',
+      group: 'location',
+    },
+    {
       name: 'browser',
       filterLabel: t(labels.browser),
       label: t(labels.browser),
