@@ -8,6 +8,7 @@ import { getClientInfo, hasBlockedIp } from '@/lib/detect';
 import { type ErrorIngestionOutcome, recordErrorIngestion } from '@/lib/errors/metrics';
 import type { ErrorPayload } from '@/lib/errors/schema';
 import { createToken, parseToken } from '@/lib/jwt';
+import { hashIp } from '@/lib/ip-hash';
 import prisma from '@/lib/prisma';
 import { badRequest, forbidden, json, payloadTooLarge, serverError } from '@/lib/response';
 import { consumeErrorQuota, saveError } from '@/queries/sql/errors/store';
@@ -100,7 +101,7 @@ export async function collectError(request: Request, payload: ErrorPayload) {
         screen: payload.screen,
         language: payload.language,
         distinctId: payload.id,
-        ip: info.ip,
+        ipHash: hashIp(info.ip, new Date(payload.timestamp)),
         createdAt: new Date(payload.timestamp),
       });
     }

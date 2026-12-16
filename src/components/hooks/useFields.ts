@@ -56,10 +56,10 @@ export function useFields() {
       group: 'location',
     },
     {
-      // Custom to this fork. "IP" reads the same in every language.
+      // Custom to this fork. Filters on the stored hash, never on an IP.
       name: 'ip',
-      filterLabel: 'IP',
-      label: 'IP',
+      filterLabel: 'IP hash',
+      label: 'IP hash',
       group: 'location',
     },
     {

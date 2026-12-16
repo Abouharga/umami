@@ -6,6 +6,7 @@ import { hash, secret } from '@/lib/crypto';
 import { getClientInfo, hasBlockedIp } from '@/lib/detect';
 import { truncateString } from '@/lib/format';
 import { createToken, parseToken } from '@/lib/jwt';
+import { hashIp } from '@/lib/ip-hash';
 import { fetchWebsite } from '@/lib/load';
 import { parseRequest } from '@/lib/request';
 import { badRequest, forbidden, json, serverError } from '@/lib/response';
@@ -135,7 +136,7 @@ export async function POST(request: Request) {
         region,
         city,
         distinctId,
-        ip,
+        ipHash: hashIp(ip, createdAt),
         createdAt,
       });
     }

@@ -106,7 +106,7 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
 
       <GridRow layout="one">
         <Panel>
-          <Heading size="2xl">IP</Heading>
+          <Heading size="2xl">IP hash</Heading>
           <WebsiteIpPanel websiteId={websiteId} />
         </Panel>
       </GridRow>

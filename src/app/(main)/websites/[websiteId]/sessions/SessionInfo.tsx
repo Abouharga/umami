@@ -71,8 +71,8 @@ export function SessionInfo({ data }) {
         {data?.city}
       </Info>
 
-      <Info label="IP" icon={<MapPin />}>
-        {data?.ip}
+      <Info label="IP hash" icon={<MapPin />}>
+        {data?.ipHash && <span style={{ overflowWrap: 'anywhere' }}>{data.ipHash}</span>}
       </Info>
 
       <Info

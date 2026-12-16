@@ -19,7 +19,7 @@ export function WebsiteExpandedView({
     query: { view },
   } = useNavigation();
   const title =
-    view === 'fullPath' ? t(labels.url) : view === 'ip' ? 'IP' : t(labels[view]);
+    view === 'fullPath' ? t(labels.url) : view === 'ip' ? 'IP hash' : t(labels[view]);
 
   return (
     <Column height="100%" overflow="hidden" gap>
