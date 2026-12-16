@@ -78,6 +78,21 @@ describe('getPageviewExpandedMetrics postgres branch', () => {
   });
 });
 
+describe('getPageviewExpandedMetrics postgres page time', () => {
+  test('times path rows from each view to the next event of the visit', async () => {
+    const { getPageviewExpandedMetrics, prismaRawQuery } = await loadModule({ mode: 'prisma' });
+
+    await getPageviewExpandedMetrics('website-1', { type: 'path' }, {} as any);
+
+    const [query] = prismaRawQuery.mock.calls[0];
+
+    expect(query).toContain('as "timedviews"');
+    expect(query).toContain('as "totaltime"');
+    expect(query).not.toContain('0 as "totaltime"');
+    expect(query).toContain('n.visit_id = website_event.visit_id');
+  });
+});
+
 describe('getPageviewExpandedMetrics clickhouse branch', () => {
   test('skips bounce and duration work for expanded pageview rows', async () => {
     const { getPageviewExpandedMetrics, clickhouseRawQuery } = await loadModule({

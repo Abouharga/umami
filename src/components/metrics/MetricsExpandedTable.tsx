@@ -39,6 +39,8 @@ export function MetricsExpandedTable({
   const { t, labels } = useMessages();
   const isType = ['browser', 'country', 'device', 'os'].includes(type);
   const showBounceDuration = SESSION_COLUMNS.includes(type);
+  // Custom to this fork: average time on page, for path rows only.
+  const showPageTime = type === 'path' || type === 'fullPath';
 
   const { data, isLoading, isFetching, error } = useWebsiteExpandedMetricsQuery(websiteId, {
     type,
@@ -139,6 +141,14 @@ export function MetricsExpandedTable({
                     }}
                   </DataColumn>,
                 ]}
+                {showPageTime && (
+                  <DataColumn id="pageTime" label={t(labels.duration)} align="end" width="120px">
+                    {row => {
+                      const n = row?.timedviews ? row.totaltime / row.timedviews : 0;
+                      return formatShortTime(~~n, ['m', 's'], ' ');
+                    }}
+                  </DataColumn>
+                )}
               </DataTable>
             )}
           </Column>

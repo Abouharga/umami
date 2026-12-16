@@ -18,6 +18,7 @@ export async function createSession(data: Prisma.SessionCreateInput) {
     region: truncateString(data.region, FIELD_LENGTH.region),
     city: truncateString(data.city, FIELD_LENGTH.city),
     distinctId: truncateString(data.distinctId, FIELD_LENGTH.distinctId),
+    ip: truncateString(data.ip, FIELD_LENGTH.ip) ?? null,
   };
 
   await writeRawQuery(
@@ -34,6 +35,7 @@ export async function createSession(data: Prisma.SessionCreateInput) {
       region,
       city,
       distinct_id,
+      ip,
       created_at
     )
     values (
@@ -48,6 +50,7 @@ export async function createSession(data: Prisma.SessionCreateInput) {
       {{region}},
       {{city}},
       {{distinctId}},
+      {{ip}},
       {{createdAt}}
     )
     on conflict (session_id) do nothing
