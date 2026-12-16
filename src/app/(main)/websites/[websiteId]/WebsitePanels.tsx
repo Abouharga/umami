@@ -89,6 +89,7 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
               <Tab id="country">{t(labels.countries)}</Tab>
               <Tab id="region">{t(labels.regions)}</Tab>
               <Tab id="city">{t(labels.cities)}</Tab>
+              <Tab id="ip">IP</Tab>
             </TabList>
             <TabPanel id="country">
               <MetricsTable type="country" title={t(labels.country)} {...tableProps} />
@@ -98,6 +99,9 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
             </TabPanel>
             <TabPanel id="city">
               <MetricsTable type="city" title={t(labels.city)} {...tableProps} />
+            </TabPanel>
+            <TabPanel id="ip">
+              <MetricsTable type="ip" title="IP" {...tableProps} />
             </TabPanel>
           </Tabs>
         </Panel>

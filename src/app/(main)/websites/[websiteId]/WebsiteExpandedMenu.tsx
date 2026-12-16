@@ -130,6 +130,12 @@ export function WebsiteExpandedMenu({
           path: updateParams({ view: 'city' }),
           icon: <Landmark />,
         },
+        {
+          id: 'ip',
+          label: 'IP',
+          path: updateParams({ view: 'ip' }),
+          icon: <Network />,
+        },
       ].filter(filterExcluded),
     },
     {
