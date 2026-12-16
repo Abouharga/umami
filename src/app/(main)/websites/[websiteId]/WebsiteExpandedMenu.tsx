@@ -132,7 +132,7 @@ export function WebsiteExpandedMenu({
         },
         {
           id: 'ip',
-          label: 'IP',
+          label: 'IP hash',
           path: updateParams({ view: 'ip' }),
           icon: <Network />,
         },

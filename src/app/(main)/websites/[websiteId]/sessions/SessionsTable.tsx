@@ -27,8 +27,10 @@ export function SessionsTable({
           </Link>
         )}
       </DataColumn>
-      <DataColumn id="ip" label="IP" width="260px">
-        {(row: any) => row.ip || '—'}
+      <DataColumn id="ipHash" label="IP hash" width="160px">
+        {(row: any) =>
+          row.ipHash ? <span title={row.ipHash}>{row.ipHash.slice(0, 12)}</span> : '—'
+        }
       </DataColumn>
       <DataColumn id="visits" label={t(labels.visits)} width="80px" />
       <DataColumn id="views" label={t(labels.views)} width="80px" />

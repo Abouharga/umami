@@ -3,7 +3,7 @@
   "installCommand": "npx --yes pnpm@12.3.4 install --frozen-lockfile",
   "crons": [
     {
-      "path": "/api/share/keepalive",
+      "path": "/api/cron/ip-retention",
       "schedule": "0 5 * * *"
     }
   ]

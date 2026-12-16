@@ -21,6 +21,7 @@ vi.mock('@/lib/detect', () => ({
   getClientInfo: mocks.getClientInfo,
   hasBlockedIp: () => false,
 }));
+vi.mock('@/lib/ip-hash', () => ({ hashIp: () => 'hashed-ip' }));
 vi.mock('@/lib/errors/metrics', () => ({ recordErrorIngestion: mocks.recordErrorIngestion }));
 vi.mock('@/lib/jwt', () => ({ createToken: () => 'cache-token', parseToken: vi.fn() }));
 vi.mock('@/lib/prisma', () => ({
