@@ -5,6 +5,7 @@ import { useMessages, useMobile } from '@/components/hooks';
 import { MetricsTable } from '@/components/metrics/MetricsTable';
 import { WeeklyTraffic } from '@/components/metrics/WeeklyTraffic';
 import { WorldMap } from '@/components/metrics/WorldMap';
+import { WebsiteIpPanel } from './WebsiteIpPanel';
 
 export function WebsitePanels({ websiteId }: { websiteId: string }) {
   const { t, labels } = useMessages();
@@ -89,7 +90,6 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
               <Tab id="country">{t(labels.countries)}</Tab>
               <Tab id="region">{t(labels.regions)}</Tab>
               <Tab id="city">{t(labels.cities)}</Tab>
-              <Tab id="ip">IP</Tab>
             </TabList>
             <TabPanel id="country">
               <MetricsTable type="country" title={t(labels.country)} {...tableProps} />
@@ -100,10 +100,14 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
             <TabPanel id="city">
               <MetricsTable type="city" title={t(labels.city)} {...tableProps} />
             </TabPanel>
-            <TabPanel id="ip">
-              <MetricsTable type="ip" title="IP" {...tableProps} />
-            </TabPanel>
           </Tabs>
+        </Panel>
+      </GridRow>
+
+      <GridRow layout="one">
+        <Panel>
+          <Heading size="2xl">IP</Heading>
+          <WebsiteIpPanel websiteId={websiteId} />
         </Panel>
       </GridRow>
 
